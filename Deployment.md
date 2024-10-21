@@ -11,6 +11,10 @@
 1. Open the cloned folder with VS Code.
 1. Open a PowerShell 7 (pwsh) terminal in VS Code.
 
+Key Vault for usernames and passwords
+
+Gather info: network address space
+
 # Deploying the hub
 
 1. Create a bicepparam file.
