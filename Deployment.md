@@ -7,6 +7,10 @@
 
 You can use Azure Cloud Shell which comes preloaded with all necessary tools.
 
+## Optional, but strongly recommended
+
+Create a Key Vault to hold certain deployment time secrets, such as the usernames and passwords for VMs and domain.
+
 # Getting started
 
 1. Clone this repo; or fork it to your account and then clone.
