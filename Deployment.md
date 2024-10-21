@@ -25,6 +25,8 @@ Gather info: network address space, security group, AD information (if using AD 
    - `-TargetSubscriptionId`
    - `-Location`
 
+   The script supports the `-WhatIf` and `-Verbose` parameters.
+
 # Deploying a spoke
 
 1. 
