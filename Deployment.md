@@ -2,6 +2,9 @@
 
 * Bicep
 * VS Code, preferably with the Bicep and PowerShell extensions
+  Recommended extensions:
+  * Bicep
+  * PowerShell
 * PowerShell 7
 * The `Az` PowerShell modules
 
@@ -15,9 +18,8 @@ Create a Key Vault to hold certain deployment time secrets, such as the username
 
 1. Clone this repo; or fork it to your account and then clone.
 1. Open the cloned repo with VS Code.
-1. Open a PowerShell 7 (pwsh) terminal in VS Code.
-
-Key Vault for usernames and passwords
+   If using Cloud Shell, you don't need to open the entire repo.
+1. If using VS Code, open a PowerShell 7 (pwsh) terminal.
 
 Gather info: network address space, security group, AD information (if using AD auth)
 
