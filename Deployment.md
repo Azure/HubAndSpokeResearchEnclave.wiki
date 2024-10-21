@@ -1,4 +1,4 @@
-# What you'll need
+## What you'll need
 
 * Bicep
 * VS Code, preferably with the Bicep and PowerShell extensions
@@ -7,11 +7,11 @@
 
 You can use Azure Cloud Shell which comes preloaded with all necessary tools.
 
-## Optional, but strongly recommended
+### Optional, but strongly recommended
 
 Create a Key Vault to hold certain deployment time secrets, such as the usernames and passwords for VMs and domain.
 
-# Getting started
+## Getting started
 
 1. Clone this repo; or fork it to your account and then clone.
 1. Open the cloned repo with VS Code.
@@ -21,7 +21,7 @@ Key Vault for usernames and passwords
 
 Gather info: network address space, security group, AD information (if using AD auth)
 
-# Deploying the hub
+## Deploying the hub
 
 1. Create a bicepparam file.
    - Start from a sample file or create a new file using the VS Code Bicep extension.
@@ -34,6 +34,6 @@ Gather info: network address space, security group, AD information (if using AD 
 
    The script supports the `-WhatIf` and `-Verbose` parameters.
 
-# Deploying a spoke
+## Deploying a spoke
 
-1. 
+Content pending.
