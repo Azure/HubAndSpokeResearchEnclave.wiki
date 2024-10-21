@@ -20,6 +20,10 @@ Gather info: network address space, security group, AD information (if using AD 
 1. Create a bicepparam file.
    - Start from a sample file or create a new file using the VS Code Bicep extension.
 1. Complete all parameters required for your chosen deployment type.
+1. Execute the deployment using the deploy.ps1 file with the following required parameters:
+   - `-TemplateParameterFile`
+   - `-TargetSubscriptionId`
+   - `-Location`
 
 # Deploying a spoke
 
