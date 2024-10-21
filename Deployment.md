@@ -5,6 +5,8 @@
 * PowerShell 7
 * The `Az` PowerShell modules
 
+You can use Azure Cloud Shell which comes preloaded with all necessary tools.
+
 # Getting started
 
 1. Clone this repo; or fork it to your account and then clone.
