@@ -1,11 +1,17 @@
 ## What you'll need
 
 * Bicep
+
+  On Windows, install Bicep using `winget install -e -h -s winget --id Microsoft.Bicep`
+
 * VS Code, preferably with the Bicep and PowerShell extensions
 
-  Recommended extensions:
+  Recommended VS Code extensions:
   * Bicep
   * PowerShell
+
+  On Windows, install VS Code using `winget install -e -h -s winget --id Microsoft.VisualStudioCode --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'`
+
 * PowerShell 7
 * The `Az` PowerShell modules
 
