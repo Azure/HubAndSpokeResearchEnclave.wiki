@@ -2,6 +2,7 @@
 
 * Bicep
 * VS Code, preferably with the Bicep and PowerShell extensions
+
   Recommended extensions:
   * Bicep
   * PowerShell
