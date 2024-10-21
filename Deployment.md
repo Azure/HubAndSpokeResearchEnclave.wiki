@@ -13,7 +13,7 @@
 
 Key Vault for usernames and passwords
 
-Gather info: network address space
+Gather info: network address space, security group, AD information (if using AD auth)
 
 # Deploying the hub
 
