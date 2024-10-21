@@ -13,6 +13,7 @@
 
 # Deploying the hub
 
+1. Create a bicepparam file.
 1. 
 
 # Deploying a spoke
