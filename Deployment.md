@@ -18,7 +18,8 @@ Gather info: network address space, security group, AD information (if using AD 
 # Deploying the hub
 
 1. Create a bicepparam file.
-1. 
+   - Start from a sample file or create a new file using the VS Code Bicep extension.
+1. Complete all parameters required for your chosen deployment type.
 
 # Deploying a spoke
 
