@@ -1,7 +1,7 @@
 # What you'll need
 
 * Bicep
-* VS Code
+* VS Code, preferably with the Bicep and PowerShell extensions
 * PowerShell 7
 * The `Az` PowerShell modules
 
