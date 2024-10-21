@@ -8,7 +8,7 @@
 # Getting started
 
 1. Clone this repo; or fork it to your account and then clone.
-1. Open the cloned folder with VS Code.
+1. Open the cloned repo with VS Code.
 1. Open a PowerShell 7 (pwsh) terminal in VS Code.
 
 Key Vault for usernames and passwords
@@ -20,6 +20,7 @@ Gather info: network address space, security group, AD information (if using AD 
 1. Create a bicepparam file.
    - Start from a sample file or create a new file using the VS Code Bicep extension.
 1. Complete all parameters required for your chosen deployment type.
+1. Ensure you're logged in to Azure with an account with the appropriate permissions on your research hub subscription. Owner is the recommended role (because RBAC assignments are made), but User Access Administrator combined with Contributor also works.
 1. Execute the deployment using the deploy.ps1 file with the following required parameters:
    - `-TemplateParameterFile`
    - `-TargetSubscriptionId`
