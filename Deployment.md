@@ -1,8 +1,10 @@
 ## What you'll need
 
+You can use Azure Cloud Shell which comes preloaded with all necessary tools. If you prefer to use your own workstation:
+
 * Bicep
 
-  On Windows, install Bicep using `winget install -e -h -s winget --id Microsoft.Bicep`
+  On Windows, install Bicep using `winget install -e -h -s winget --id Microsoft.Bicep`.
 
 * VS Code, preferably with the Bicep and PowerShell extensions
 
@@ -10,12 +12,16 @@
   * Bicep
   * PowerShell
 
-  On Windows, install VS Code using `winget install -e -h -s winget --id Microsoft.VisualStudioCode --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'`
+  On Windows, install VS Code using 
+  `winget install -e -h -s winget --id Microsoft.VisualStudioCode --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'`.
 
 * PowerShell 7
+
+  On Windows, install PowerShell 7 using `winget install -e -h -s winget --id Microsoft.PowerShell`.
+
 * The `Az` PowerShell modules
 
-You can use Azure Cloud Shell which comes preloaded with all necessary tools.
+  On Windows, install the Az modules using `Install-Module Az`.
 
 ### Optional, but strongly recommended
 
