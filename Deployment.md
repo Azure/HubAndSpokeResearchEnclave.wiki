@@ -21,7 +21,7 @@ You can use Azure Cloud Shell which comes preloaded with all necessary tools. If
 
 * The `Az` PowerShell modules
 
-  On Windows, install the Az modules using `Install-Module Az`.
+  Install the Az modules using `Install-Module Az`.
 
 ### Optional, but strongly recommended
 
