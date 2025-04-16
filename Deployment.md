@@ -106,7 +106,6 @@ Gather info: network address space, security group, AD information (if using AD 
 ### Deploying the hub
 
 1. Create a bicepparam file.
-
 ```bicep
 using './main.bicep'
 
@@ -141,9 +140,8 @@ param ipAddressPool = ['10.1.0.0/16']
 
 param enableAvmTelemetry = true
 ```
-
-1. Complete all parameters required for your chosen deployment type.
-2. Ensure you're logged in to Azure with an account with the appropriate permissions on your research hub subscription. Owner is the recommended role (because RBAC assignments are made), but User Access Administrator combined with Contributor also works.
+2. Ensure you're logged in to Azure with an account with the appropriate permissions on your research hub subscription.
+**Owner** is the recommended role (because RBAC assignments are made), but **User Access Administrator** combined with **Contributor** also works.
 3. Execute the deployment using the deploy.ps1 file with the following required parameters:
    - `-TemplateParameterFile`
    - `-TargetSubscriptionId`
@@ -154,13 +152,11 @@ param enableAvmTelemetry = true
 ### Deploying a spoke
 
 1. Navigate to the research spoke directory.
-
 ```powershell
 pushd ./research-spoke
 ```
 
-1. Create a wrapper to facilitate deploying the spoke by creating a new file `deploy.user.ps1` with the following contents:
-
+2. Create a wrapper to facilitate deploying the spoke by creating a new file `deploy.user.ps1` with the following contents:
 ```powershell
 // file: deploy.user.ps1
 // Replace the values in <value>
@@ -172,8 +168,7 @@ $params = @{
 ./deploy.ps1 @params -verbose
 ```
 
-1. Create a new `main.bicepparam` file
-
+3. Create a new `main.bicepparam` file
 ```powershell
 using './main.bicep'
 param sequence = 1
