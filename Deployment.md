@@ -106,10 +106,45 @@ Gather info: network address space, security group, AD information (if using AD 
 ### Deploying the hub
 
 1. Create a bicepparam file.
-   - Start from a sample file or create a new file using the VS Code Bicep extension.
+
+```bicep
+using './main.bicep'
+
+/*
+* A sample parameter file for Research Hub deployment using Entra ID for authentication.
+*/
+
+param sequence = 1
+param environment = 'demo'
+param namingConvention = '{workloadName}-{subWorkloadName}-{env}-{rtype}-{loc}-{seq}'
+param workloadName = 'ResHub'
+param logonType = 'entraID'
+
+param tags = {
+  'customer-reference': 'CustomerName'
+  environment: 'demo'
+}
+
+param deployVpn = false
+param researchVmsAreSessionHosts = true
+
+param addAutoDateCreatedTag = false
+param addDateModifiedTag = true
+
+// Must be /23 or larger
+param networkAddressSpace = '10.1.0.0/23'
+param customDnsIPs = []
+
+// Supernet to facilitate configuration of Azure firewall Rules
+// This should contain the entire address space comprised by hub and all the spokes.
+param ipAddressPool = ['10.1.0.0/16']
+
+param enableAvmTelemetry = true
+```
+
 1. Complete all parameters required for your chosen deployment type.
-1. Ensure you're logged in to Azure with an account with the appropriate permissions on your research hub subscription. Owner is the recommended role (because RBAC assignments are made), but User Access Administrator combined with Contributor also works.
-1. Execute the deployment using the deploy.ps1 file with the following required parameters:
+2. Ensure you're logged in to Azure with an account with the appropriate permissions on your research hub subscription. Owner is the recommended role (because RBAC assignments are made), but User Access Administrator combined with Contributor also works.
+3. Execute the deployment using the deploy.ps1 file with the following required parameters:
    - `-TemplateParameterFile`
    - `-TargetSubscriptionId`
    - `-Location`
@@ -118,4 +153,88 @@ Gather info: network address space, security group, AD information (if using AD 
 
 ### Deploying a spoke
 
-Content pending.
+1. Navigate to the research spoke directory.
+
+```powershell
+pushd ./research-spoke
+```
+
+1. Create a wrapper to facilitate deploying the spoke by creating a new file `deploy.user.ps1` with the following contents:
+
+```powershell
+// file: deploy.user.ps1
+// Replace the values in <value>
+$params = @{
+    TemplateParameterFile = "./main.bicepparam"
+    TargetSubscriptionId = "<value>"
+    Location = "<value>"
+}
+./deploy.ps1 @params -verbose
+```
+
+1. Create a new `main.bicepparam` file
+
+```powershell
+using './main.bicep'
+param sequence = 1
+
+// For interactive deployments, replace <value> with the results of
+// $(iwr 'https://ipecho.net/plain').Content
+var myIpAddress = '<value>'
+
+param debugMode = false
+param debugRemoteIp = myIpAddress
+param debugPrincipalId = ''
+
+param publicStorageAccountAllowedIPs = [myIpAddress]
+
+// Set these values based on the output of the hub deployment
+param hubFirewallIp = '<value>'
+param hubVNetResourceId = '<value>'
+param hubPrivateDnsZonesResourceGroupId = '<value>'
+//
+
+param location = '<value>'
+param workloadName = 'ResPrjA'
+param environment = 'demo'
+param tags = {environment: 'demo'}
+
+param namingConvention = '{workloadName}-{subWorkloadName}-{env}-{rtype}-{loc}-{seq}'
+
+param networkAddressSpaces = ['10.1.${sequence + 1}.0/24']
+param customDnsIps = []
+
+param researcherEntraIdObjectId = '<value>'
+param adminEntraIdObjectId = '<value>'
+param logonType = 'entraID'
+
+param filesIdentityType = logonType == 'entraID' ? 'AADKERB' : 'None'
+
+param desktopAppGroupFriendlyName = 'Research Spoke: ${workloadName} ${sequence}'
+param workspaceFriendlyName = 'Research Spoke: ${workloadName} ${sequence}'
+param useSessionHostAsResearchVm = true
+param sessionHostCount = 1
+
+
+// Because Research VMs are AVD session hosts in the spoke, the following are required.
+param sessionHostLocalAdminUsername = 'srvadmin'
+param sessionHostLocalAdminPassword = '<value>'
+
+param sessionHostSize = 'Standard_D2as_v5'
+
+// Optional filter to ignore files without the extensions listed when placed into the ingest blob container.
+param allowedIngestFileExtensions = ['.zip', '.tar.gz']
+
+param airlockApproverEmail = '<value>'
+
+param isAirlockReviewCentralized = false
+// Leave the next three parameter values empty if not using a centralized airlock review
+param centralAirlockFileShareName = ''
+param centralAirlockKeyVaultId = ''
+param centralAirlockStorageAccountId = ''
+
+// Because, sys.utcnow() Bicep function is not idempotent across deployments
+// run the following snippet in Powershell to set the value:
+//     Get-Date (Get-Date).ToUniversalTime() -UFormat '+%Y-%m-%dT%H:%M:%SZ' 
+param encryptionKeyExpirySeed = '<value>'
+```
