@@ -92,7 +92,7 @@ Create a Key Vault to hold certain deployment time secrets, such as the username
 
 Gather info: network address space, security group, AD information (if using AD auth)
 
-## Deploying the hub
+### Deploying the hub
 
 1. Create a bicepparam file.
    - Start from a sample file or create a new file using the VS Code Bicep extension.
@@ -105,6 +105,6 @@ Gather info: network address space, security group, AD information (if using AD 
 
    The script supports the `-WhatIf` and `-Verbose` parameters.
 
-## Deploying a spoke
+### Deploying a spoke
 
 Content pending.
