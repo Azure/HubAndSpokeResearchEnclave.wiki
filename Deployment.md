@@ -1,10 +1,12 @@
 ## What you'll need
 
-You can use Azure Cloud Shell which comes preloaded with all necessary tools. If you prefer to use your own workstation:
+You can use Azure Cloud Shell which comes preloaded with all necessary tools. If you prefer to use your own workstation.
+
+### Windows
 
 * Bicep
 
-  On Windows, install Bicep using `winget install -e -h -s winget --id Microsoft.Bicep`.
+  Install Bicep using `winget install -e -h -s winget --id Microsoft.Bicep`.
 
 * VS Code, preferably with the Bicep and PowerShell extensions
 
@@ -12,16 +14,70 @@ You can use Azure Cloud Shell which comes preloaded with all necessary tools. If
   * Bicep
   * PowerShell
 
-  On Windows, install VS Code using 
+  Install VS Code using 
   `winget install -e -h -s winget --id Microsoft.VisualStudioCode --override '/SILENT /mergetasks="!runcode,addcontextmenufiles,addcontextmenufolders"'`.
 
 * PowerShell 7
 
-  On Windows, install PowerShell 7 using `winget install -e -h -s winget --id Microsoft.PowerShell`.
+  Install PowerShell 7 using `winget install -e -h -s winget --id Microsoft.PowerShell`.
 
 * The `Az` PowerShell modules
 
   Install the Az modules using `Install-Module Az`.
+
+### Linux
+
+* Bicep
+
+```sh
+curl -Lo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
+chmod +x ./bicep
+sudo mv ./bicep /usr/local/bin/bicep
+``
+
+* Powershell 7
+
+Debian-based:
+```sh
+sudo apt-get update
+sudo apt-get install -y wget
+source /etc/os-release
+wget -q https://packages.microsoft.com/config/debian/$VERSION_ID/packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+sudo apt-get update
+sudo apt-get install -y powershell
+```
+
+Fedora-based:
+```sh
+# Get version of RHEL
+source /etc/os-release
+if [ ${VERSION_ID%.*} -lt 8 ]
+then majorver=7
+elif [ ${VERSION_ID%.*} -lt 9 ]
+then majorver=8
+else majorver=9
+fi
+
+curl -sSL -O https://packages.microsoft.com/config/rhel/$majorver/packages-microsoft-prod.rpm
+sudo rpm -i packages-microsoft-prod.rpm
+rm packages-microsoft-prod.rpm
+sudo dnf -y update
+# Install PowerShell
+sudo dnf -y install powershell
+```
+
+* The `Az` PowerShell Modules
+
+Launch a new PowerShell shell session
+```sh
+pwsh
+```
+
+```powershell
+Install-Module Az
+```
 
 ### Optional, but strongly recommended
 
