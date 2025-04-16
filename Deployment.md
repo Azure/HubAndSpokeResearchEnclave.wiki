@@ -33,7 +33,7 @@ You can use Azure Cloud Shell which comes preloaded with all necessary tools. If
 curl -Lo bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64
 chmod +x ./bicep
 sudo mv ./bicep /usr/local/bin/bicep
-``
+```
 
 * Powershell 7
 
