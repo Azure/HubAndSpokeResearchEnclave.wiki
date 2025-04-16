@@ -85,6 +85,17 @@ Create a Key Vault to hold certain deployment time secrets, such as the username
 
 ## Getting started
 
+The simplest deployment of a hub and spoke secure research enclave is depicted below.
+
+It implements research hub to which research spoke VNETs are peered.
+An Azure Firewall provides traffic control and routing for the peered spokes.
+The research hub virtual network is isolated from an enterprise network; if desired, its virtual network can be peered with the enterprise connectivity hub and use it transit over ExpressRoute or Site-to-Site VPN.
+ 
+The research spoke workloads are hosted on Entra joined AVD session hosts for the researcher VMs and. hybrid AD/Entra identities for researchers.
+The spoke contains the AirLock feature that allows approved data into the research environment and data transfer out after approval by a data custodian or honest broker.
+
+![HubAndSpokeSREEntraID](https://github.com/user-attachments/assets/c2968e4d-b44a-4450-a048-3b2473a5c016)
+
 1. Clone this repo; or fork it to your account and then clone.
 1. Open the cloned repo with VS Code.
    If using Cloud Shell, you don't need to open the entire repo.
