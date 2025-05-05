@@ -91,7 +91,10 @@ It implements research hub to which research spoke VNETs are peered.
 An Azure Firewall provides traffic control and routing for the peered spokes.
 The research hub virtual network is isolated from an enterprise network; if desired, its virtual network can be peered with the enterprise connectivity hub and use it transit over ExpressRoute or Site-to-Site VPN.
  
-The research spoke workloads are hosted on Entra joined AVD session hosts for the researcher VMs and. hybrid AD/Entra identities for researchers.
+The research spoke workloads are hosted on Entra joined AVD session hosts for the researcher VMs and. hybrid AD/Entra identities for researchers and honest brokers (i.e., data custodians, data brokers, etc.).
+
+(Please note, although line of site between the session hosts and a local Windows active directory is not required, one should create universal security groups for researchers and honest brokers and populate them with the domain/hybrid accounts on the on premise AD before synchronizing to Entra.)  
+
 The spoke contains the AirLock feature that allows approved data into the research environment and data transfer out after approval by a data custodian or honest broker.
 
 ![HubAndSpokeSREEntraID](https://github.com/user-attachments/assets/c2968e4d-b44a-4450-a048-3b2473a5c016)
@@ -233,3 +236,9 @@ param centralAirlockStorageAccountId = ''
 //     Get-Date (Get-Date).ToUniversalTime() -UFormat '+%Y-%m-%dT%H:%M:%SZ' 
 param encryptionKeyExpirySeed = '<value>'
 ```
+
+## Post-Deployment Manual Steps
+
+A few manual steps that need to be performed to allow hybrid Entra users and the managed identities associated with the data airlock automation to access the storage accounts.
+
+The multi-session Windows 11 AVD session hosts need to be configured to [enable retrieval of Entra Kerberos](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable?tabs=azure-portal%2Cgpo#configure-coexistence-with-storage-accounts-using-on-premises-ad-ds)
